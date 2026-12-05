@@ -9,7 +9,7 @@
 > **Team Name:** `NSU_TriAudit` *(3 Undergraduate CSE Members — North South University)*  
 > **Repository:** https://github.com/muntasirul/AuditDock-AI-Powered-Trade-Procurement-Document-Compliance-Verification-Platform  
 > **Live Round 1 Prototype:** https://context-to-interface-plan.lovable.app/  
-> **Pitch Deck (Lean Canvas PDF):** https://drive.google.com/file/d/1jZQftueCR88gsfxT6yemImRhW6Xss3S4/view?usp=sharing
+> **Pitch Deck (Lean Canvas PDF):** https://drive.google.com/file/d/1gMiRKzypU-QTtp1uTs-bICLkSPtm91OU/view?usp=sharing
 > **3-Minute Video Pitch:** https://youtu.be/v9jyGXOnobM
 
 ---
