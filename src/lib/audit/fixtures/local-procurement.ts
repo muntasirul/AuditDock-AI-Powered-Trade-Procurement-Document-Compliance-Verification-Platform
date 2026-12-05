@@ -1,0 +1,268 @@
+import type { TradeBundle } from "../types";
+
+/** Sample bilingual purchase bundle. Every company, reference and amount is invented. */
+export const LOCAL_PROCUREMENT_BUNDLE: TradeBundle = {
+  id: "local",
+  name: "Bilingual Local Procurement Bundle — Fabric purchase",
+  loadLabel: "Load Bilingual Local Procurement Bundle",
+  reference: "PO MKC-2611-0382",
+  buyer: "Meghna Knit Composite Ltd., Gazipur",
+  seller: "Padma Fabrics & Dyeing Ltd., Narayanganj",
+  route: "Narayanganj → Gazipur",
+  goods: "Single jersey fabric, 160 GSM",
+  value: "BDT 6,972,235.00",
+  auditedOn: "24 November 2026",
+  riskCurrency: "BDT",
+  riskLabel: "Overbilling at risk",
+  secondsTaken: 13.8,
+  documents: [
+    {
+      id: "po",
+      kind: "Purchase Order",
+      fileName: "PO_MKC-2611-0382.pdf",
+      language: "EN",
+      pages: 1,
+      extraction: "native",
+      confidence: 100,
+    },
+    {
+      id: "challan",
+      kind: "Delivery Challan",
+      fileName: "Challan_PFD-4471_scan.jpg",
+      language: "বাংলা",
+      pages: 1,
+      extraction: "model",
+      confidence: 81,
+    },
+    {
+      id: "invoice",
+      kind: "Commercial Invoice",
+      fileName: "Invoice_PFD-INV-26-1193.pdf",
+      language: "EN + বাংলা",
+      pages: 1,
+      extraction: "model",
+      confidence: 94,
+    },
+  ],
+  findings: [
+    {
+      id: "local-quantity",
+      severity: "critical",
+      title: "Invoice bills more fabric than the challan delivered",
+      rule: "Three-way match — invoiced quantity must equal delivered quantity",
+      explanation:
+        "The Bangla delivery challan records ১২,০৫০ কেজি (12,050 kg) received. The invoice bills 12,500 kg — 450 kg more, worth BDT 218,250 at BDT 485 per kg.",
+      left: {
+        documentId: "challan",
+        label: "Challan delivered quantity",
+        value: "১২,০৫০ কেজি (12,050 kg)",
+        latinValue: "12,050 kg",
+        snippet: "মোট সরবরাহ: ১২,০৫০ কেজি   রোল সংখ্যা: ৪৮২",
+      },
+      right: {
+        documentId: "invoice",
+        label: "Invoice quantity",
+        value: "12,500 kg",
+        highlight: "500",
+        snippet: "Single jersey fabric 160 GSM   12,500 KG   @ BDT 485.00   6,062,500.00",
+      },
+      fix: {
+        en: [
+          "Ask Padma Fabrics for a corrected invoice for 12,050 kg (BDT 5,844,250.00 before VAT).",
+          "Or get a second challan for the missing 450 kg before approving payment.",
+          "Hold payment until the invoice and challan quantities agree.",
+        ],
+        bn: [
+          "পদ্মা ফ্যাব্রিকসের কাছ থেকে ১২,০৫০ কেজির সংশোধিত ইনভয়েস চান (ভ্যাট ছাড়া ৫৮,৪৪,২৫০.০০ টাকা)।",
+          "অথবা পেমেন্ট অনুমোদনের আগে বাকি ৪৫০ কেজির জন্য আরেকটি চালান নিন।",
+          "ইনভয়েস ও চালানের পরিমাণ না মেলা পর্যন্ত পেমেন্ট স্থগিত রাখুন।",
+        ],
+      },
+      amountAtRisk: 218_250,
+    },
+    {
+      id: "local-vat",
+      severity: "critical",
+      title: "VAT amount on the invoice is calculated wrongly",
+      rule: "Fixed-point arithmetic check — 15% VAT on the taxable amount",
+      explanation:
+        "15% of BDT 6,062,500.00 is BDT 909,375.00. The invoice states BDT 909,735.00 — two digits are swapped, overstating VAT by BDT 360.00.",
+      left: {
+        documentId: "invoice",
+        label: "VAT recalculated",
+        value: "BDT 909,375.00",
+        snippet: "Sub-total 6,062,500.00   VAT @ 15%",
+      },
+      right: {
+        documentId: "invoice",
+        label: "VAT stated on invoice",
+        value: "BDT 909,735.00",
+        highlight: "735",
+        snippet: "VAT @ 15%   909,735.00   Grand total 6,972,235.00",
+      },
+      fix: {
+        en: [
+          "Ask the supplier to correct the VAT line and the grand total on the invoice.",
+          "Check the corrected VAT matches the supplier's Mushak 6.3 challan before booking it.",
+        ],
+        bn: [
+          "সরবরাহকারীকে ইনভয়েসের ভ্যাটের ঘর ও সর্বমোট অঙ্ক ঠিক করতে বলুন।",
+          "হিসাবে তোলার আগে সংশোধিত ভ্যাট সরবরাহকারীর মূসক ৬.৩ চালানের সাথে মিলিয়ে নিন।",
+        ],
+      },
+      amountAtRisk: 360,
+    },
+    {
+      id: "local-low-confidence",
+      severity: "warning",
+      title: "Challan scan is hard to read — confirm by eye",
+      rule: "Extraction confidence below 85% needs a manual check",
+      explanation:
+        "The handwritten challan was read with 81% confidence. The quantity and date fields were the least certain. With your consent it can be re-read by the optional cloud fallback.",
+      left: {
+        documentId: "challan",
+        label: "Extraction confidence",
+        value: "81%",
+        highlight: "81%",
+        snippet: "তারিখ: ২২/১১/২০২৬   চালান নং: PFD-4471",
+      },
+      right: {
+        documentId: "challan",
+        label: "Required confidence",
+        value: "85%",
+        snippet: "Threshold set by the workbench for unattended extraction",
+      },
+      fix: {
+        en: [
+          "Open the challan scan and confirm the quantity reads 12,050 kg and the date reads 22/11/2026.",
+          "If the scan is unclear, ask the store officer for a clearer photo of the challan.",
+        ],
+        bn: [
+          "চালানের স্ক্যান খুলে নিশ্চিত করুন পরিমাণ ১২,০৫০ কেজি এবং তারিখ ২২/১১/২০২৬ লেখা আছে।",
+          "স্ক্যান অস্পষ্ট হলে স্টোর অফিসারের কাছ থেকে চালানের আরও পরিষ্কার ছবি নিন।",
+        ],
+      },
+      amountAtRisk: 0,
+    },
+    {
+      id: "local-delivery-date",
+      severity: "warning",
+      title: "Delivered 2 days after the PO delivery date",
+      rule: "PO clause 6 — delivery on or before the agreed date",
+      explanation:
+        "The purchase order requires delivery by 20 November 2026. The challan is dated ২২ নভেম্বর ২০২৬ (22 November 2026).",
+      left: {
+        documentId: "po",
+        label: "PO delivery date",
+        value: "20 Nov 2026",
+        snippet: "Delivery: on or before 20 November 2026 at MKC central store, Sreepur",
+      },
+      right: {
+        documentId: "challan",
+        label: "Challan date",
+        value: "২২ নভেম্বর ২০২৬ (22 Nov 2026)",
+        latinValue: "22 Nov 2026",
+        highlight: "২২",
+        snippet: "তারিখ: ২২/১১/২০২৬   চালান নং: PFD-4471",
+      },
+      fix: {
+        en: [
+          "Check whether PO clause 6 applies a late-delivery deduction and note it on the payment voucher.",
+          "Record the delay in the supplier's performance log.",
+        ],
+        bn: [
+          "পিও-র ৬ নম্বর ধারা অনুযায়ী দেরিতে সরবরাহের জন্য কর্তন প্রযোজ্য কি না দেখুন এবং পেমেন্ট ভাউচারে উল্লেখ করুন।",
+          "সরবরাহকারীর পারফরম্যান্স লগে দেরির বিষয়টি লিখে রাখুন।",
+        ],
+      },
+      amountAtRisk: 0,
+    },
+    {
+      id: "local-unit-price",
+      severity: "pass",
+      title: "Unit price matches the purchase order",
+      rule: "Three-way match — invoiced rate equals PO rate",
+      explanation: "Both documents price the fabric at BDT 485.00 per kg.",
+      left: {
+        documentId: "po",
+        label: "PO rate",
+        value: "BDT 485.00 / kg",
+        snippet: "Single jersey fabric 160 GSM   12,500 KG   Rate BDT 485.00",
+      },
+      right: {
+        documentId: "invoice",
+        label: "Invoice rate",
+        value: "BDT 485.00 / kg",
+        snippet: "Single jersey fabric 160 GSM   12,500 KG   @ BDT 485.00   6,062,500.00",
+      },
+      fix: { en: ["No action needed."], bn: ["কোনো পদক্ষেপের প্রয়োজন নেই।"] },
+      amountAtRisk: 0,
+    },
+    {
+      id: "local-supplier",
+      severity: "pass",
+      title: "Supplier name and BIN match",
+      rule: "Supplier identity must be the same on PO and invoice",
+      explanation: "The supplier name and Business Identification Number agree on both documents.",
+      left: {
+        documentId: "po",
+        label: "PO supplier",
+        value: "Padma Fabrics & Dyeing Ltd. — BIN 004417286-0103",
+        snippet: "Supplier: Padma Fabrics & Dyeing Ltd., BIN 004417286-0103",
+      },
+      right: {
+        documentId: "invoice",
+        label: "Invoice issuer",
+        value: "Padma Fabrics & Dyeing Ltd. — BIN 004417286-0103",
+        snippet:
+          "পদ্মা ফ্যাব্রিকস অ্যান্ড ডাইং লিঃ / Padma Fabrics & Dyeing Ltd.   BIN: 004417286-0103",
+      },
+      fix: { en: ["No action needed."], bn: ["কোনো পদক্ষেপের প্রয়োজন নেই।"] },
+      amountAtRisk: 0,
+    },
+    {
+      id: "local-description",
+      severity: "pass",
+      title: "Bangla and English item descriptions agree",
+      rule: "Bilingual description match",
+      explanation:
+        "The Bangla description on the challan means the same as the English description on the PO.",
+      left: {
+        documentId: "po",
+        label: "PO item",
+        value: "Single jersey fabric, 160 GSM",
+        snippet: "Single jersey fabric 160 GSM   12,500 KG   Rate BDT 485.00",
+      },
+      right: {
+        documentId: "challan",
+        label: "Challan item",
+        value: "সিঙ্গেল জার্সি ফ্যাব্রিক, ১৬০ জিএসএম",
+        latinValue: "Single jersey fabric, 160 GSM (Bangla)",
+        snippet: "বিবরণ: সিঙ্গেল জার্সি ফ্যাব্রিক, ১৬০ জিএসএম",
+      },
+      fix: { en: ["No action needed."], bn: ["কোনো পদক্ষেপের প্রয়োজন নেই।"] },
+      amountAtRisk: 0,
+    },
+    {
+      id: "local-po-reference",
+      severity: "pass",
+      title: "PO number is quoted on challan and invoice",
+      rule: "Reference match — all documents cite the same PO",
+      explanation: "The challan and the invoice both cite PO MKC-2611-0382.",
+      left: {
+        documentId: "challan",
+        label: "Challan PO reference",
+        value: "MKC-2611-0382",
+        snippet: "পিও নং: MKC-2611-0382",
+      },
+      right: {
+        documentId: "invoice",
+        label: "Invoice PO reference",
+        value: "MKC-2611-0382",
+        snippet: "Your PO: MKC-2611-0382 dated 02-Nov-2026",
+      },
+      fix: { en: ["No action needed."], bn: ["কোনো পদক্ষেপের প্রয়োজন নেই।"] },
+      amountAtRisk: 0,
+    },
+  ],
+};
