@@ -7,104 +7,114 @@
 
 > **Aethermind 2026 National Innovation Challenge** — Hosted by BRAC University Computer Club (BUCC)  
 > **Team Name:** `NSU_TriAudit` *(3 Undergraduate CSE Members — North South University)*  
-> **GitHub Repository:** https://github.com/muntasirul/AuditDock-AI-Powered-Trade-Procurement-Document-Compliance-Verification-Platform  
-> **Live Round 1 Prototype:** `[https://your-mockup-url.pages.dev]`  
-> **Pitch Deck (Lean Canvas PDF):** `[https://drive.google.com/...]`  
-> **3-Minute Video Pitch:** `[https://youtu.be/...]`
+> **Repository:** https://github.com/muntasirul/AuditDock-AI-Powered-Trade-Procurement-Document-Compliance-Verification-Platform  
+> **Live Round 1 Prototype:** https://context-to-interface-plan.lovable.app/  
+> **Pitch Deck (Lean Canvas PDF):** `[Insert Google Drive Public PDF Link]`  
+> **3-Minute Video Pitch:** `[Insert Public/Unlisted YouTube Link]`
 
 ---
 
 > ### ⚠️ Aethermind 2026 Rule Compliance Notice (Section 5.3)
-> This public repository was created on or after **November 25, 2026**. In strict compliance with Aethermind 2026 rules, **this repository currently contains ONLY the Round 1 static frontend UI mockup (`index.html`) and project documentation**. Zero backend logic, model training scripts, database schemas, or API integrations will be committed prior to **December 11, 2026 at 12:00 PM**.
+> This public repository was created on or after **November 25, 2026**. In strict compliance with Aethermind 2026 rules, **this repository currently contains ONLY the Round 1 static frontend UI mockup and project documentation**. Zero backend logic, database schemas, model training scripts, or API integrations will be committed prior to **December 11, 2026 at 12:00 PM**.
 
 ---
 
 ## 1. Project Overview
 
 ### The Problem
-Export-oriented RMG factories, buying houses, SME importers, and Clearing & Forwarding (C&F) agents in Bangladesh—and trade/procurement teams globally—still cross-check critical trade bundles (**Letters of Credit [LCs], Purchase Orders, Commercial Invoices, Packing Lists, and Bills of Lading**) manually across scanned Bangla/English PDFs and Excel spreadsheets.
+Export-oriented RMG factories, buying houses, SME importers, and Clearing & Forwarding (C&F) agents in Bangladesh—and trade/procurement teams globally—still cross-check critical trade bundles (**Letters of Credit [LCs], Purchase Orders, Commercial Invoices, Packing Lists, and Bills of Lading**) manually across scanned English and Bangla PDFs and Excel spreadsheets.
 
-* **65%–80%** of documentary credit presentations fail bank compliance checks on first submission under **UCP 600** strict compliance rules.
-* A single mismatched HS code, expired shipment date, or quantity discrepancy triggers **$60–$150+ in bank discrepancy fees**, multi-week payment delays, port demurrage, and forced invoice discounts.
-* Enterprise trade-finance platforms are too expensive for SMEs, while public third-party LLM chat tools hallucinate arithmetic and expose confidential commercial pricing to external servers.
+* **65%–80%** of documentary credit presentations fail strict **UCP 600** bank compliance checks on first submission.
+* A single mismatched 8-digit HS code, expired shipment date, or quantity error triggers **$60–$150+ in bank discrepancy fees**, 2–3 weeks of frozen export cash flow, port demurrage, and forced buyer discounts.
+* Enterprise trade suites are prohibitively expensive and require months of ERP integration, while raw third-party LLM chat wrappers leak confidential financial data and hallucinate arithmetic.
 
 ### Our Solution: AuditDock
-**AuditDock** is a **privacy-first, zero-hardware B2B Document Exception Workbench** that sits in front of bank submission or existing accounting software (Tally, QuickBooks, Xero)—delivering verified results in under 15 seconds with zero ERP lock-in.
+**AuditDock** is a **privacy-first, zero-hardware B2B Document Exception Workbench** that sits in front of bank submission or existing ERP/accounting software (Tally, QuickBooks, Xero) with zero third-party ERP integration required in V1.
 
-1. **Upload:** Drag and drop 2–4 related trade PDFs/scans (English & Bangla).
-2. **Self-Hosted Fine-Tuned Extraction (Privacy-First):** Clean digital PDFs take a $0 native text fast-path; scanned/bilingual documents are parsed inside our own VPC by a **QLoRA fine-tuned `PaddleOCR-VL-1.6` (0.9B)** model—with an optional, opt-in cloud API fallback router only for low-confidence (<85%) edge cases.
-3. **Compiled Deterministic Rule Engine (Core Moat):** A compiled **Go or Rust** compliance engine executes fixed-point decimal math, UCP 600 Art. 14(d)/18/30 rules, ±10% qualifier tolerances, 21-day presentation timelines, and Bangladesh Bank 2026 8-digit HS code rules with zero LLM math.
-4. **Actionable Audit UI & Export:** Highlights discrepancies side by side (`CRITICAL`, `WARNING`, `PASS`) with English/Bangla fix steps and exports **Tally/ERP CSV** and **Audit Compliance PDFs** client-side.
+1. **Upload Bundle:** Drag and drop 2–4 related trade PDFs or scans (English and Bangla).
+2. **Self-Hosted Fine-Tuned AI Extraction:** Born-digital PDFs parse natively with zero GPU cost; scanned/Bangla documents are parsed by a self-hosted fine-tuned **PaddleOCR-VL-1.6 (0.9B)** vision-language model into strict structured JSON—keeping sensitive trade documents private.
+3. **Compiled Deterministic Compliance Engine (Core Moat):** Pure compiled **Rust / Go** code executes all fixed-point financial math, **UCP 600** cross-document rules (Art. 14d, Art. 18, ±10% qualifier tolerances, 21-day presentation deadlines), and **Bangladesh Bank 2026** 8-digit HS code checks with zero LLM math guesswork.
+4. **Actionable Exception UI & Export:** Displays discrepancies ranked `CRITICAL`, `WARNING`, and `PASS` with estimated fee risk, plain-English/বাংলা (Bangla) fix instructions, and browser-side export to **Tally/ERP CSV** and a bank-ready **Audit Compliance PDF**.
 
 ### UN SDG Alignment — Target 8.2
-* **Target 8.2:** *Achieve higher levels of economic productivity through diversification, technological upgrading and innovation, including through a focus on high-value added and labour-intensive sectors.*
-* **Measurable Impact Metrics:** >85% reduction in manual audit time per shipment, $60–$150+ bank discrepancy fees prevented per shipment, and accelerated SME export cash flow.
+* **Target 8.2:** *Achieve higher levels of economic productivity through diversification, technological upgrading and innovation, including through a focus on high-value-added and labour-intensive sectors.*
+* **Measurable KPIs:** >85% reduction in manual shipment audit time, $60–$150+ saved per prevented bank discrepancy, faster SME export payment cycles, and reduced paper waste.
 
 ---
 
-## 2. Tech Stack
+## 2. Architecture & Tech Stack
 
-### Phase A — Round 1 Static Frontend Mockup (Current Repo Contents)
-* **Frontend:** Single-file static HTML5 + Tailwind CSS + Lucide Icons (`index.html`)
-* **Data Layer:** Hardcoded realistic Bangladesh RMG Export & Bilingual Bangla-English procurement fixtures
-* **Hosting:** Cloudflare Pages (`*.pages.dev`)
+### Phase A — Round 1 Static Frontend Prototype (Current Submission)
+* **Live Prototype:** https://context-to-interface-plan.lovable.app/
+* **Stack:** React, TypeScript, Tailwind CSS, Lucide Icons, static JSON sample bundles (no backend, database, or live AI calls).
 
-### Phase B — Round 3 Full Working Product (To Be Built Dec 11 – Dec 20, 2026)
-| Layer | Technology | Purpose |
+### Phase B — Round 3 Production Architecture (To Be Built Dec 11 – Dec 20, 2026)
+| Layer | Technology | Role |
 | :--- | :--- | :--- |
-| **Frontend Web App** | **Next.js 16 (React 19, TypeScript) + Tailwind CSS v4 + shadcn/ui** | Responsive workbench UI, SSE live progress, side-by-side PDF diff viewer |
-| **Core API & Rule Engine** | **Go (`Echo`/`Fiber` + `shopspring/decimal`)** *or* **Rust (`Axum` + `Tokio` + `rust_decimal`)** | High-throughput API + compiled deterministic UCP 600 & Bangladesh Bank 2026 rule engine (zero LLM math) |
-| **Self-Hosted AI Worker** | **Fine-Tuned `PaddleOCR-VL-1.6` (0.9B, Apache 2.0)** via **FastAPI + vLLM/ONNX** | Primary bilingual (English/Bangla) document extraction inside our VPC (~$0.003–$0.01/bundle) |
-| **Optional Fallback Router** | **OpenAI-Compatible Router** *(Opt-in: Google Gemini 4 Argon / DeepSeek V4.1 Flash / Qwen3.6-Flash / Mistral OCR)* | Escalation path strictly for <85% confidence illegible scans or complex non-standard clauses |
-| **Database, Queue & Storage** | **PostgreSQL 17 + Valkey + Cloudflare R2 (1-hr Auto-Delete TTL)** | Multi-tenant RBAC, immutable audit logs, async job queue, and zero-retention temporary PDF storage |
-| **Client-Side Exports** | **SheetJS (`xlsx`) + `jsPDF`** | Zero-server-cost Excel/Tally CSV and Audit Compliance PDF generation |
+| **Frontend Web App** | **Next.js 16 (React 19, TypeScript) + Tailwind CSS v4 + shadcn/ui + TanStack Query** | High-speed workbench UI, side-by-side PDF diff viewer, and SSR SEO landing pages |
+| **Core Backend & Rule Engine** | **Go (`Echo`/`Fiber` + `pgx`/`sqlc`)** or **Rust (`Axum` + `Tokio` + `rust_decimal`)** | High-throughput API, fixed-point financial arithmetic, and compiled deterministic UCP 600 / Bangladesh Bank rule engine |
+| **Primary AI Inference (Self-Hosted)** | **Fine-Tuned PaddleOCR-VL-1.6 (0.9B, Apache 2.0)** via **Python (`FastAPI` + `vLLM` / `ONNX Runtime`)** | Privacy-first bilingual English/Bangla OCR & structured field/table extraction with confidence scoring |
+| **Optional Escalation API Router** | **OpenAI-Compatible Fallback Router** *(Opt-In for <85% Confidence Edge Cases)* | Routes severely damaged scans or complex LC clauses to **Google Gemini 4 Argon**, **DeepSeek V4.1 Flash**, **Qwen3.6-Flash**, or **Mistral OCR** |
+| **Database, Queue & Storage** | **PostgreSQL 17 + Valkey (Redis OSS) / NATS + Cloudflare R2** | Multi-tenant RBAC, audit logs, async job orchestration, and encrypted 1-hour auto-expiring PDF storage (zero-retention privacy) |
+| **Client-Side Exports** | **`pdf.js`, SheetJS (`xlsx`), `jsPDF`** | Born-digital PDF fast path and zero-server-cost Tally/ERP CSV & Audit PDF exports |
 
 ---
 
-## 3. Prototype Instructions (Round 1 Static Mockup)
+## 3. Prototype Instructions (Round 1)
 
-### Option 1: View Live Deployed Prototype (Recommended)
-1. Open **`[https://your-mockup-url.pages.dev]`** in any modern browser.
-2. Click **"Load Sample RMG Export Bundle"** or **"Load Bilingual Local Procurement Bundle"**.
-3. Click **"Run Compliance Audit"** to watch the 4-stage pipeline, inspect side-by-side discrepancies, toggle **English / বাংলা** fix instructions, and test **Export Tally/ERP CSV** and **Audit Report PDF**.
-
-### Option 2: Run Locally
-```bash
-git clone https://github.com/muntasirul/AuditDock-AI-Powered-Trade-Procurement-Document-Compliance-Verification-Platform.git
-cd AuditDock-AI-Powered-Trade-Procurement-Document-Compliance-Verification-Platform
-npx serve .
-# Or simply open index.html directly in your browser
-```
+1. Open the live Round 1 static UI prototype at **https://context-to-interface-plan.lovable.app/**.
+2. Select or load a sample trade document bundle (**RMG Export LC + Commercial Invoice + Packing List** or bilingual procurement bundle).
+3. Run the simulated 4-stage compliance audit to inspect flagged discrepancies (`CRITICAL`, `WARNING`, `PASS`), toggle between **English and বাংলা (Bangla)** remediation instructions, and preview the **Tally/ERP CSV** and **Audit Compliance PDF** exports.
 
 ---
 
-## 4. AI, Model & Open-Source Library Disclosures (Section 7.2)
+## 4. AI Tools, Video Generation, Coding Assistants & Library Disclosures (Section 7.2)
 
-In accordance with **Section 7.2 of the Aethermind 2026 Rulebook**, all AI models, optional APIs, and open-source libraries are transparently disclosed below:
+In full compliance with **Section 7.2 of the Aethermind 2026 Official Rulebook**, all AI video/media tools, AI coding and prototyping assistants, planned ML models, external APIs, and open-source libraries are transparently disclosed below.
 
 ### Not a Basic AI Wrapper
-AuditDock runs a **self-hosted, fine-tuned 0.9B document VLM** for bilingual perception while executing 100% of arithmetic, date windows, tolerance checks, and UCP 600 compliance verdicts inside a **compiled Rust/Go deterministic rule engine**.
+AuditDock strictly separates **document perception** from **financial and legal verification**. AI models only extract structured fields from unstructured English/Bangla scans. Every calculation, tolerance threshold, date check, and UCP 600 compliance verdict runs inside our custom compiled **deterministic Rust/Go rule engine**.
 
-| Category | Tool / Model / Library | Usage Scope | Phase Used |
+### A. Video-Making, Audio & Visual AI Tools (Pitch Video & Slides)
+| Tool / Model | Provider | Exact Usage Scope | Disclosure / Labeling Compliance |
 | :--- | :--- | :--- | :--- |
-| **Primary Self-Hosted AI Model** | **PaddleOCR-VL-1.6 (0.9B, Apache 2.0)** — QLoRA fine-tuned on English/Bangla trade bundles | Primary extraction of LCs, Invoices, Packing Lists, POs, and Bangla Challans | Planned (Round 3 Build: Dec 11–20) |
-| **Optional Cloud API Fallback** | **Gemini 4 Argon / DeepSeek V4.1 Flash / Qwen3.6-Flash / Mistral OCR** (via opt-in router) | Low-confidence (<85%) damaged scan or complex clause escalation only | Planned (Round 3 Build — Optional) |
-| **AI Coding Assistants** | **GitHub Copilot / Cursor / Google Gemini** | Boilerplate scaffolding, type definitions, and unit-test generation (all code reviewed and committed individually by team members) | Round 1 & Round 3 |
-| **Frontend & Export Libraries** | **Next.js 16, React 19, Tailwind CSS v4, shadcn/ui, Lucide, SheetJS, jsPDF** | Workbench UI, responsive layout, client-side CSV/PDF generation | Round 1 & Round 3 |
-| **Backend & Infra** | **Go (`Echo`/`Fiber`) or Rust (`Axum`), PostgreSQL 17, Valkey, Cloudflare R2 & Pages, FastAPI, vLLM/ONNX** | Core API, deterministic rule engine, async queue, edge hosting | Round 1 (Hosting) & Round 3 (Full Stack) |
+| **Google Gemini Video (Veo)** | Google | Generating animated presentation video clips, visual transitions, and AI voiceover/audio cues for the 3-minute Round 1 YouTube pitch video | All AI-generated video clips carry an on-screen disclosure label/watermark and Google SynthID watermark per Section 7.2 |
+| **Google Gemini (Text & Slide Drafting)** | Google | Structuring the 3-minute pitch script, scene prompts, and 7-slide Lean Canvas pitch deck copy | Human-edited and verified by team members |
+| **Canva / Video Editor** *(edit if applicable)* | Canva / CapCut | Final slide layout, screen-recording stitching, and audio sync for the live prototype walkthrough | Standard design & editing software |
+
+### B. AI Assistant Coding & UI Prototyping Tools
+| Tool | Provider | Exact Usage Scope | Human Oversight & Commit Policy |
+| :--- | :--- | :--- | :--- |
+| **Lovable** | Lovable (`lovable.app`) | Rapid AI-assisted generation and deployment of the Round 1 static frontend UI prototype (`https://context-to-interface-plan.lovable.app/`) | Static UI mockup only (zero backend/AI logic); reviewed and validated by the team |
+| **Google Gemini** | Google | System architecture planning, prompt engineering templates, `README.md` documentation drafting, and code review guidance | All decisions and outputs verified by the team |
+| **GitHub Copilot** | GitHub / Microsoft | Inline IDE autocomplete, boilerplate scaffolding, and deterministic unit-test drafting | All code reviewed, modified, and pushed individually from each member's GitHub account |
+| **Cursor** | Anysphere | AI-assisted IDE refactoring, TypeScript/Go/Rust type scaffolding, and debugging during development | All logic verified and committed individually by team members |
+
+### C. Core Product AI Models & Optional External APIs (Planned for Round 3: Dec 11–20)
+| Model / API | License / Access | Role in AuditDock | Phase Used |
+| :--- | :--- | :--- | :--- |
+| **PaddleOCR-VL-1.6 (0.9B)** *(Base Model for Fine-Tuning)* | Apache 2.0 (Self-Hosted) | Primary bilingual (English/Bangla) trade document OCR and structured extraction fine-tuned via QLoRA | Planned (Round 3 Build) |
+| **Google Gemini 4 Argon / Gemini API** *(Optional Fallback)* | Commercial API (Opt-In) | Escalation fallback only for severely degraded scans or complex multi-document LC clauses (<85% confidence) | Planned (Round 3 Optional) |
+| **DeepSeek V4.1 Flash / Qwen3.6-Flash / Mistral OCR** *(Optional Fallback)* | Commercial API (Opt-In) | Cost-optimized fallback routing options via OpenAI-compatible router | Planned (Round 3 Optional) |
+
+### D. Open-Source Frameworks, Libraries & Hosting
+* **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui, TanStack Query, Lucide React
+* **Backend & Systems (Round 3):** Go (`Echo`/`Fiber`, `pgx`, `sqlc`, `shopspring/decimal`) or Rust (`Axum`, `Tokio`, `SQLx`, `rust_decimal`), Python (`FastAPI`, `vLLM`, `PEFT`, `ONNX Runtime`)
+* **Parsing & Export (Round 3):** Mozilla `pdf.js`, SheetJS (`xlsx`), `jsPDF`
+* **Infrastructure:** PostgreSQL 17, Valkey / NATS, Cloudflare Pages & R2
 
 ---
 
 ## 5. Team — `NSU_TriAudit` (North South University)
 
-| Member | ID & Program | Contact | Primary Role |
-| :--- | :--- | :--- | :--- |
-| **N. M. Muntasirul Haque** *(Team Leader)* | `2122102042` • CSE, NSU (STEM) | `muntasirul.haque@northsouth.edu` • `01778879556` | QLoRA Model Fine-Tuning (`PaddleOCR-VL-1.6`), FastAPI/vLLM Inference & Fallback Router |
-| **Md. Minhajul Islam** | `2211022042` • CSE, NSU (STEM) | `minhajul.islam123@northsouth.edu` • `01738566629` | Go/Rust Core API, Compiled Deterministic UCP 600 Rule Engine, PostgreSQL 17 & Cloudflare R2 |
-| **Azmain Iqtidar Arnob** | `2211786042` • CSE, NSU (STEM) | `azmain.arnob@northsouth.edu` • `01645104762` | Next.js 16 + Tailwind v4 UI/UX, Dhaka Trade Discovery, Business Model & SDG 8.2 Metrics |
+| Member | Student ID | Program & University | Primary Role | Email |
+| :--- | :--- | :--- | :--- | :--- |
+| **N. M. Muntasirul Haque** *(Team Leader)* | `2122102042` | B.Sc. in CSE — North South University (STEM) | AI/ML Fine-Tuning Pipeline, Prompt Guardrails & Team Lead | `muntasirul.haque@northsouth.edu` |
+| **Md. Minhajul Islam** | `2211022042` | B.Sc. in CSE — North South University (STEM) | Go/Rust Backend, Deterministic UCP 600 Rule Engine & Database | `minhajul.islam123@northsouth.edu` |
+| **Azmain Iqtidar Arnob** | `2211786042` | B.Sc. in CSE — North South University (STEM) | Next.js 16 Frontend UI/UX, Exports, Market Discovery & SDG Impact | `azmain.arnob@northsouth.edu` |
 
 ---
 
 ## 6. License
 
-Open-sourced under the **MIT License** — see [`LICENSE`](./LICENSE). All team members retain 100% ownership of the product and code created.
+This project is open-sourced under the **MIT License** — see the [`LICENSE`](./LICENSE) file for full details. All team members retain 100% ownership of the product and code created.
