@@ -6,7 +6,8 @@
 ![UN SDG: Target 8.2](https://img.shields.io/badge/UN%20SDG-Target%208.2-red.svg)
 
 > **Aethermind 2026 National Innovation Challenge** — Hosted by BRAC University Computer Club (BUCC)  
-> **Team Name:** `[NSU_TriAudit]` *(3 Undergraduate Members — North South University)*  
+> **Team Name:** `NSU_TriAudit` *(3 Undergraduate CSE Members — North South University)*  
+> **GitHub Repository:** https://github.com/muntasirul/AuditDock-AI-Powered-Trade-Procurement-Document-Compliance-Verification-Platform  
 > **Live Round 1 Prototype:** `[https://your-mockup-url.pages.dev]`  
 > **Pitch Deck (Lean Canvas PDF):** `[https://drive.google.com/...]`  
 > **3-Minute Video Pitch:** `[https://youtu.be/...]`
@@ -14,76 +15,96 @@
 ---
 
 > ### ⚠️ Aethermind 2026 Rule Compliance Notice (Section 5.3)
-> This public repository was created on or after **November 25, 2026**. In strict compliance with Aethermind 2026 rules, **this repository currently contains ONLY the Round 1 static frontend UI mockup and project documentation**. Zero backend logic, database schemas, API integrations, or AI/ML implementations will be committed prior to **December 11, 2026 at 12:00 PM**.
+> This public repository was created on or after **November 25, 2026**. In strict compliance with Aethermind 2026 rules, **this repository currently contains ONLY the Round 1 static frontend UI mockup (`index.html`) and project documentation**. Zero backend logic, model training scripts, database schemas, or API integrations will be committed prior to **December 11, 2026 at 12:00 PM**.
 
 ---
 
 ## 1. Project Overview
 
 ### The Problem
-Export-oriented RMG factories, buying houses, SME importers, and Clearing & Forwarding (C&F) agents in Bangladesh—and small trade/procurement teams globally—still cross-check critical trade bundles (**Letters of Credit [LCs], Purchase Orders, Commercial Invoices, Packing Lists, and Bills of Lading**) manually across scanned Bangla/English PDFs and Excel spreadsheets.
+Export-oriented RMG factories, buying houses, SME importers, and Clearing & Forwarding (C&F) agents in Bangladesh—and trade/procurement teams globally—still cross-check critical trade bundles (**Letters of Credit [LCs], Purchase Orders, Commercial Invoices, Packing Lists, and Bills of Lading**) manually across scanned Bangla/English PDFs and Excel spreadsheets.
 
 * **65%–80%** of documentary credit presentations fail bank compliance checks on first submission under **UCP 600** strict compliance rules.
 * A single mismatched HS code, expired shipment date, or quantity discrepancy triggers **$60–$150+ in bank discrepancy fees**, multi-week payment delays, port demurrage, and forced invoice discounts.
-* Enterprise trade-finance platforms are too expensive and complex for SMEs, while raw LLM chat tools hallucinate arithmetic and cannot reliably enforce deterministic trade regulations.
+* Enterprise trade-finance platforms are too expensive for SMEs, while public third-party LLM chat tools hallucinate arithmetic and expose confidential commercial pricing to external servers.
 
 ### Our Solution: AuditDock
-**AuditDock** is a **zero-hardware, single-player B2B Document Exception Workbench** that sits in front of a company's bank submission or existing accounting software (Tally, QuickBooks, Xero)—requiring zero complex ERP integrations in V1.
+**AuditDock** is a **privacy-first, zero-hardware B2B Document Exception Workbench** that sits in front of bank submission or existing accounting software (Tally, QuickBooks, Xero)—delivering verified results in under 15 seconds with zero ERP lock-in.
 
-1. **Upload:** Drag and drop 2–4 related trade PDFs/scans (English and Bangla).
-2. **Schema-Locked AI Extraction:** Vision-AI extracts structured fields (line items, quantities, HS codes, Incoterms, dates, totals) into strict, Zod-validated JSON—never trusting the LLM to perform math.
-3. **Deterministic Compliance Rule Engine (Core Moat):** Pure TypeScript code verifies line-item arithmetic, cross-document consistency (UCP 600 Art. 14d & 18), tolerance thresholds, 21-day presentation timelines, and Bangladesh Bank 8-digit HS code requirements.
-4. **Actionable Audit UI & Export:** Highlights discrepancies side by side by severity (`CRITICAL`, `WARNING`, `PASS`) with estimated fee risk, plain-English/Bangla fix steps, and one-click export to **Tally/ERP-ready Excel/CSV** and an **Audit Compliance PDF**.
+1. **Upload:** Drag and drop 2–4 related trade PDFs/scans (English & Bangla).
+2. **Self-Hosted Fine-Tuned Extraction (Privacy-First):** Clean digital PDFs take a $0 native text fast-path; scanned/bilingual documents are parsed inside our own VPC by a **QLoRA fine-tuned `PaddleOCR-VL-1.6` (0.9B)** model—with an optional, opt-in cloud API fallback router only for low-confidence (<85%) edge cases.
+3. **Compiled Deterministic Rule Engine (Core Moat):** A compiled **Go or Rust** compliance engine executes fixed-point decimal math, UCP 600 Art. 14(d)/18/30 rules, ±10% qualifier tolerances, 21-day presentation timelines, and Bangladesh Bank 2026 8-digit HS code rules with zero LLM math.
+4. **Actionable Audit UI & Export:** Highlights discrepancies side by side (`CRITICAL`, `WARNING`, `PASS`) with English/Bangla fix steps and exports **Tally/ERP CSV** and **Audit Compliance PDFs** client-side.
 
 ### UN SDG Alignment — Target 8.2
 * **Target 8.2:** *Achieve higher levels of economic productivity through diversification, technological upgrading and innovation, including through a focus on high-value added and labour-intensive sectors.*
-* **Measurable Impact Metrics:** Hours saved per shipment audit, percentage reduction in manual clerical errors, bank discrepancy fees prevented per SME exporter, and faster export payment turnaround.
-
-### Sustainable SaaS Business Model
-* **Free Trial (PLG Hook):** 10 document-set audits ($0 / 0 BDT, no credit card) to prove ROI in under 60 seconds.
-* **Starter (Solo):** 3,500–5,500 BDT/mo (BD) | $29–$49/mo (Global) — up to 150 documents/month.
-* **Growth (Team):** 15,000–25,000 BDT/mo (BD) | $149–$299/mo (Global) — up to 1,000 documents/month, 5 seats, custom rule packs.
-* **Go-To-Market:** Direct B2B adoption across Dhaka's buying houses, RMG offices, and C&F agents (Months 1–3 via bKash/Bank Transfer invoicing), followed by global self-serve expansion to freight forwarders and procurement teams via Merchant-of-Record checkout (Months 4–6).
+* **Measurable Impact Metrics:** >85% reduction in manual audit time per shipment, $60–$150+ bank discrepancy fees prevented per shipment, and accelerated SME export cash flow.
 
 ---
 
 ## 2. Tech Stack
 
 ### Phase A — Round 1 Static Frontend Mockup (Current Repo Contents)
-* **Framework & Styling:** Next.js 16 (Static Export) / React + TypeScript + Tailwind CSS *(or pure HTML5/Tailwind CSS)*
-* **Icons & UI Components:** Lucide Icons
-* **Data Layer:** Hardcoded, realistic sample JSON fixtures (Bangladesh RMG Letter of Credit vs. Commercial Invoice vs. Packing List with pre-built discrepancy scenarios)
+* **Frontend:** Single-file static HTML5 + Tailwind CSS + Lucide Icons (`index.html`)
+* **Data Layer:** Hardcoded realistic Bangladesh RMG Export & Bilingual Bangla-English procurement fixtures
 * **Hosting:** Cloudflare Pages (`*.pages.dev`)
 
 ### Phase B — Round 3 Full Working Product (To Be Built Dec 11 – Dec 20, 2026)
 | Layer | Technology | Purpose |
 | :--- | :--- | :--- |
-| **Frontend & Edge API** | **Next.js 16 (TypeScript) + Cloudflare Pages & Workers** | Responsive workbench UI and serverless API endpoints |
-| **Database, Auth & Storage** | **Supabase (Postgres, Auth, Storage)** | User auth, rule-pack presets, JSON audit logs, and auto-expiring temporary file storage (zero-retention privacy) |
-| **AI Extraction & Semantics** | **Google Gemini API (`gemini-3.5-flash-lite` & `gemini-3.8-flash`)** | Multimodal bilingual (English/Bangla) PDF/scan field extraction and ISBP 821 semantic goods-description comparison |
-| **Deterministic Rule Engine** | **Custom TypeScript Engine + Zod** | Strict schema validation, arithmetic verification, UCP 600 / ISBP 821 / Bangladesh Bank compliance checks (zero LLM math) |
-| **Client-Side Fast Path & Export** | **`pdf.js`, SheetJS (`xlsx`), `jsPDF`** | Browser-side digital text parsing and zero-server-cost Excel/CSV & PDF audit report generation |
+| **Frontend Web App** | **Next.js 16 (React 19, TypeScript) + Tailwind CSS v4 + shadcn/ui** | Responsive workbench UI, SSE live progress, side-by-side PDF diff viewer |
+| **Core API & Rule Engine** | **Go (`Echo`/`Fiber` + `shopspring/decimal`)** *or* **Rust (`Axum` + `Tokio` + `rust_decimal`)** | High-throughput API + compiled deterministic UCP 600 & Bangladesh Bank 2026 rule engine (zero LLM math) |
+| **Self-Hosted AI Worker** | **Fine-Tuned `PaddleOCR-VL-1.6` (0.9B, Apache 2.0)** via **FastAPI + vLLM/ONNX** | Primary bilingual (English/Bangla) document extraction inside our VPC (~$0.003–$0.01/bundle) |
+| **Optional Fallback Router** | **OpenAI-Compatible Router** *(Opt-in: Google Gemini 4 Argon / DeepSeek V4.1 Flash / Qwen3.6-Flash / Mistral OCR)* | Escalation path strictly for <85% confidence illegible scans or complex non-standard clauses |
+| **Database, Queue & Storage** | **PostgreSQL 17 + Valkey + Cloudflare R2 (1-hr Auto-Delete TTL)** | Multi-tenant RBAC, immutable audit logs, async job queue, and zero-retention temporary PDF storage |
+| **Client-Side Exports** | **SheetJS (`xlsx`) + `jsPDF`** | Zero-server-cost Excel/Tally CSV and Audit Compliance PDF generation |
 
 ---
 
 ## 3. Prototype Instructions (Round 1 Static Mockup)
 
 ### Option 1: View Live Deployed Prototype (Recommended)
-1. Open **`[https://your-mockup-url.pages.dev]`** in any modern desktop or mobile browser.
-2. Click **"Load Sample RMG Export Bundle"** (pre-loaded with a simulated Letter of Credit, Commercial Invoice, and Packing List).
-3. Click **"Run Compliance Audit"** to preview the core user flow:
-   * Inspect flagged discrepancies (`CRITICAL` quantity mismatch, `CRITICAL` expired shipment date, `WARNING` missing 8-digit HS code).
-   * Toggle between **Side-by-Side Document View** and **Actionable Fix Checklist (English / Bangla)**.
-   * Preview the **Export Audit PDF / ERP CSV** workflow.
+1. Open **`[https://your-mockup-url.pages.dev]`** in any modern browser.
+2. Click **"Load Sample RMG Export Bundle"** or **"Load Bilingual Local Procurement Bundle"**.
+3. Click **"Run Compliance Audit"** to watch the 4-stage pipeline, inspect side-by-side discrepancies, toggle **English / বাংলা** fix instructions, and test **Export Tally/ERP CSV** and **Audit Report PDF**.
 
 ### Option 2: Run Locally
 ```bash
-# 1. Clone the repository
-git clone [https://github.com/](https://github.com/)[your-username]/[your-repo-name].git
-cd [your-repo-name]
+git clone https://github.com/muntasirul/AuditDock-AI-Powered-Trade-Procurement-Document-Compliance-Verification-Platform.git
+cd AuditDock-AI-Powered-Trade-Procurement-Document-Compliance-Verification-Platform
+npx serve .
+# Or simply open index.html directly in your browser
+```
 
-# 2. Install dependencies
-npm install
+---
 
-# 3. Start the local development server
-npm run dev
+## 4. AI, Model & Open-Source Library Disclosures (Section 7.2)
+
+In accordance with **Section 7.2 of the Aethermind 2026 Rulebook**, all AI models, optional APIs, and open-source libraries are transparently disclosed below:
+
+### Not a Basic AI Wrapper
+AuditDock runs a **self-hosted, fine-tuned 0.9B document VLM** for bilingual perception while executing 100% of arithmetic, date windows, tolerance checks, and UCP 600 compliance verdicts inside a **compiled Rust/Go deterministic rule engine**.
+
+| Category | Tool / Model / Library | Usage Scope | Phase Used |
+| :--- | :--- | :--- | :--- |
+| **Primary Self-Hosted AI Model** | **PaddleOCR-VL-1.6 (0.9B, Apache 2.0)** — QLoRA fine-tuned on English/Bangla trade bundles | Primary extraction of LCs, Invoices, Packing Lists, POs, and Bangla Challans | Planned (Round 3 Build: Dec 11–20) |
+| **Optional Cloud API Fallback** | **Gemini 4 Argon / DeepSeek V4.1 Flash / Qwen3.6-Flash / Mistral OCR** (via opt-in router) | Low-confidence (<85%) damaged scan or complex clause escalation only | Planned (Round 3 Build — Optional) |
+| **AI Coding Assistants** | **GitHub Copilot / Cursor / Google Gemini** | Boilerplate scaffolding, type definitions, and unit-test generation (all code reviewed and committed individually by team members) | Round 1 & Round 3 |
+| **Frontend & Export Libraries** | **Next.js 16, React 19, Tailwind CSS v4, shadcn/ui, Lucide, SheetJS, jsPDF** | Workbench UI, responsive layout, client-side CSV/PDF generation | Round 1 & Round 3 |
+| **Backend & Infra** | **Go (`Echo`/`Fiber`) or Rust (`Axum`), PostgreSQL 17, Valkey, Cloudflare R2 & Pages, FastAPI, vLLM/ONNX** | Core API, deterministic rule engine, async queue, edge hosting | Round 1 (Hosting) & Round 3 (Full Stack) |
+
+---
+
+## 5. Team — `NSU_TriAudit` (North South University)
+
+| Member | ID & Program | Contact | Primary Role |
+| :--- | :--- | :--- | :--- |
+| **N. M. Muntasirul Haque** *(Team Leader)* | `2122102042` • CSE, NSU (STEM) | `muntasirul.haque@northsouth.edu` • `01778879556` | QLoRA Model Fine-Tuning (`PaddleOCR-VL-1.6`), FastAPI/vLLM Inference & Fallback Router |
+| **Md. Minhajul Islam** | `2211022042` • CSE, NSU (STEM) | `minhajul.islam123@northsouth.edu` • `01738566629` | Go/Rust Core API, Compiled Deterministic UCP 600 Rule Engine, PostgreSQL 17 & Cloudflare R2 |
+| **Azmain Iqtidar Arnob** | `2211786042` • CSE, NSU (STEM) | `azmain.arnob@northsouth.edu` • `01645104762` | Next.js 16 + Tailwind v4 UI/UX, Dhaka Trade Discovery, Business Model & SDG 8.2 Metrics |
+
+---
+
+## 6. License
+
+Open-sourced under the **MIT License** — see [`LICENSE`](./LICENSE). All team members retain 100% ownership of the product and code created.
